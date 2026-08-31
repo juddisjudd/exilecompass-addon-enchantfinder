@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0",
+  "id": "dev.juddisjudd.enchantfinder-addon",
+  "name": "Enchant Finder",
+  "description": "Anoint recipe finder for blight oils (PoE1) and distilled emotions (PoE2), with live poe.ninja costs.",
+  "author": "Judd",
+  "homepage": "https://github.com/juddisjudd/exilecompass-addon-enchantfinder",
+  "version": "0.1.0",
+  "kind": "addon",
+  "entry": {
+    "panel": "./dist/panel.js",
+    "data": "./data/default.json"
+  },
+  "compatibility": {
+    "app": ">=1.5.0",
+    "pluginApi": "^1.1.0"
+  },
+  "permissions": [
+    "storage.read",
+    "storage.write",
+    "ui.panel",
+    "game.read",
+    "network.fetch:poe.ninja",
+    "network.fetch:web.poecdn.com"
+  ],
+  "contributions": {
+    "data.providers": [],
+    "view.panels": [
+      {
+        "id": "enchant-finder",
+        "title": "Enchant Finder",
+        "icon": "panel",
+        "pinDefault": false
+      }
+    ],
+    "settings.sections": [],
+    "actions.commands": []
+  }
+}
