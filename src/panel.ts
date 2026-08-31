@@ -34,7 +34,9 @@ const CSS = `
   .ef-tab { padding:2px 7px; font-size:10px; font-weight:600; background:transparent; }
   .ef-tab.on { background:rgba(237,230,213,.14); border-color:rgba(237,230,213,.5); }
   .ef-search { width:100%; box-sizing:border-box; flex:0 0 auto; }
-  .ef-list { flex:1 1 auto; min-height:0; overflow-y:auto; border:1px solid rgba(167,154,133,.18); }
+  .ef-list { flex:1 1 auto; min-height:0; overflow-y:auto; border:1px solid rgba(167,154,133,.18);
+    scrollbar-width:none; }
+  .ef-list::-webkit-scrollbar { display:none; }
   .ef-row { display:flex; flex-direction:column; gap:3px; padding:6px; border-bottom:1px solid rgba(167,154,133,.1); }
   .ef-row:hover { background:rgba(167,154,133,.07); }
   .ef-top { display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
