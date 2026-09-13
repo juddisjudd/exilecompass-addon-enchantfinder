@@ -5,7 +5,7 @@
   "description": "Anoint recipe finder for blight oils (PoE1) and distilled emotions (PoE2), with live poe.ninja costs.",
   "author": "Judd",
   "homepage": "https://github.com/juddisjudd/exilecompass-addon-enchantfinder",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "kind": "addon",
   "entry": {
     "panel": "./dist/panel.js",

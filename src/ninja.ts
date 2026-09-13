@@ -93,12 +93,19 @@ async function getJson<T>(net: Net, url: string, ttlSeconds: number): Promise<T>
   }
 }
 
+/**
+ * `economyLeagues` is already the live set, newest first. Its `indexed` flag
+ * is not a usable filter: poe.ninja leaves a new league `false` for its first
+ * weeks and every hardcore league `false` for good, so filtering on it offered
+ * only the league that had just ended. Standard and Hardcore are dropped
+ * instead, as the Economy add-on does.
+ */
 export async function fetchLeagues(net: Net, game: AddonGame): Promise<League[]> {
   const data = await getJson<{
-    economyLeagues?: { name: string; displayName?: string; indexed?: boolean }[];
+    economyLeagues?: { name: string; displayName?: string }[];
   }>(net, `${NINJA}/${game}/api/data/index-state`, LEAGUES_TTL_SECONDS);
   return (data.economyLeagues ?? [])
-    .filter((l) => l.indexed !== false)
+    .filter((l) => l.name !== 'Standard' && l.name !== 'Hardcore')
     .map((l) => ({ name: l.name, displayName: l.displayName || l.name }));
 }
 
